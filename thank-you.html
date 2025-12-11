@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дякуємо за заявку</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 60%, #f1f5f9 100%);
+      color: #1a1a1a;
+      padding: 16px;
+    }
+    .card {
+      max-width: 480px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 18px 60px rgba(15, 23, 42, 0.12);
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 8px;
+      color: #4b5563;
+    }
+    .details {
+      margin: 20px 0;
+      padding: 16px 18px;
+      background: #f3f4f6;
+      border-radius: 16px;
+      text-align: left;
+      font-size: 0.98rem;
+      color: #111827;
+    }
+    .details div {
+      margin-bottom: 8px;
+    }
+    .details span.label {
+      font-weight: 600;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      background: #ff5630;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn-back:hover {
+      background: #e24927;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(239, 68, 68, 0.35);
+    }
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 18px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Дякуємо за заявку!</h1>
+    <p>Ми зателефонуємо вам найближчим часом,</p>
+    <p>щоб дізнатися деталі замовлення.</p>
+    <p style="margin-top: 16px;">Перевірте правильність введеної Вами інформації.</p>
+
+    <div class="details">
+      <div><span class="label">Ім'я:</span> <span id="name-value">—</span></div>
+      <div><span class="label">Телефон:</span> <span id="phone-value">—</span></div>
+    </div>
+
+    <a href="index.html" class="btn-back">Повернутися</a>
+  </div>
+
+  <script>
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name) || '';
+    }
+
+    const nameValue = document.getElementById('name-value');
+    const phoneValue = document.getElementById('phone-value');
+
+    const name = getQueryParam('name');
+    const phone = getQueryParam('phone');
+
+    if (name) nameValue.textContent = name;
+    if (phone) phoneValue.textContent = phone;
+  </script>
+</body>
+</html>
+
+

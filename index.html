@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бетонозмішувач TBC 140</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --fg: #1a1a1a;
+      --muted: #64748b;
+      --accent: #ff5630;
+      --accent-dark: #e24927;
+      --card: rgba(0, 0, 0, 0.02);
+      --card-border: rgba(0, 0, 0, 0.1);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      -webkit-overflow-scrolling: touch;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 60%, #f1f5f9 100%);
+      color: var(--fg);
+      font-family: var(--font, 'Inter', sans-serif);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .wrapper {
+      width: min(1200px, 100%);
+      margin: 0 auto;
+      padding: 0 24px;
+      contain: layout style;
+    }
+    header,
+    section {
+      padding: 64px 0;
+      contain: layout style;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: 32px;
+      padding: 40px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 50px rgba(0, 0, 0, 0.1);
+      transform: translateZ(0);
+      will-change: transform;
+      contain: layout style paint;
+      content-visibility: auto;
+    }
+    @media (max-width: 768px) {
+      .glass {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      font-size: clamp(2.6rem, 4vw, 4.2rem);
+    }
+    h2 {
+      font-size: clamp(2.2rem, 3vw, 3.4rem);
+    }
+    h3 {
+      font-size: clamp(1.4rem, 2vw, 2rem);
+    }
+    p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin: 16px 0 24px;
+    }
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 18px 36px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      will-change: transform;
+      transform: translateZ(0);
+    }
+    .primary-btn:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 12px 30px rgba(255, 86, 48, 0.35);
+      background: var(--accent-dark);
+    }
+    .primary-btn.highlight {
+      animation: buttonHighlight 0.6s ease-in-out;
+    }
+    @keyframes buttonHighlight {
+      0%, 100% {
+        box-shadow: 0 8px 20px rgba(255, 86, 48, 0.3);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 12px 40px rgba(255, 86, 48, 0.6);
+        transform: scale(1.05);
+      }
+    }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .timer-box {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    .timer-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+    .timer-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #timer {
+      text-align: center;
+    }
+    #timer .section-title {
+      font-size: clamp(2.8rem, 4vw, 4.2rem);
+    }
+    #timer h2 {
+      font-size: 1.4rem;
+    }
+    #timer p {
+      font-size: 1.4rem;
+    }
+    #timer .primary-btn {
+      display: block;
+      margin: 24px auto 0;
+      max-width: 320px;
+    }
+    .timer-single {
+      margin-top: 32px;
+      text-align: center;
+    }
+    .timer-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(2.4rem, 6vw, 3.2rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+    }
+    .timer-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 3.2ch;
+    }
+    .timer-part {
+      text-align: center;
+    }
+    .timer-label {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      text-transform: lowercase;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .timer-separator {
+      display: inline-block;
+      padding: 0 2px;
+    }
+    .order-timer {
+      margin-top: 24px;
+      margin-bottom: 16px;
+    }
+    .order-timer .timer-line {
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+    }
+    .timer-image {
+      text-align: center;
+      margin: 32px 0;
+    }
+    .timer-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 24px;
+      margin: 0 auto;
+    }
+    .price-info {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      text-align: left;
+      margin: 24px 0;
+      padding: 14px 18px;
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 16px;
+    }
+    .price-info,
+    .price-info * {
+      font-family: 'Gilroy', sans-serif;
+      font-weight: 700;
+      line-height: 51px;
+    }
+    .price-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      min-width: 0;
+      text-align: inherit;
+      overflow: visible;
+    }
+    .price-label {
+      font-size: 20px;
+      color: var(--muted);
+      margin-bottom: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+    .price-old {
+      font-size: 42px;
+      color: var(--muted);
+      text-decoration: line-through;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1;
+    }
+    .price-info .price-row:first-child {
+      margin-left: 2.5cm;
+    }
+    .price-info .price-row:last-child {
+      margin-right: 2.5cm;
+    }
+    .price-savings {
+      font-size: 16px;
+      color: #22c55e;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0;
+      white-space: nowrap;
+      padding: 0 8px;
+      border-radius: 4px;
+      background-color: #ff0000;
+      color: #ffffff;
+      border: 2px solid #ff0000;
+      line-height: 1.1;
+    }
+    .price-new {
+      font-size: 46px;
+      color: #000000;
+      white-space: nowrap;
+    }
+    .specs-inline {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 24px 0;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 16px;
+    }
+    .spec-item-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+    .spec-check {
+      color: #22c55e;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .mockup {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+    }
+    .mockup img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 32px;
+    }
+    .mockup svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .section-title {
+      text-transform: uppercase;
+      font-size: 1.4rem;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .feature-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      margin-top: 48px;
+    }
+    .feature {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+    .feature:nth-child(even) {
+      direction: rtl;
+    }
+    .feature:nth-child(even) .feature-content {
+      direction: ltr;
+    }
+    .svg-frame {
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 24px;
+    }
+    .svg-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+    }
+    .order-step {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 20px;
+    }
+    .order-step:not(:first-child) {
+      margin-top: 32px;
+    }
+    .order-step-reverse {
+      direction: rtl;
+    }
+    .order-step-reverse .order-step-content {
+      direction: ltr;
+    }
+    .order-step-content {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+      text-align: center;
+      align-items: center;
+    }
+    .order-step-number {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+    }
+    .order-step-content p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+    #stress-free p {
+      padding: 15px;
+      box-sizing: border-box;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    #features .feature-content p {
+      padding: 15px;
+      box-sizing: border-box;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    #features .feature-content h3 {
+      padding: 15px 15px 0 15px;
+      box-sizing: border-box;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    #features .feature-content {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .order-step-image {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .order-step-image img {
+      width: 65%;
+      height: auto;
+      max-width: 350px;
+      border-radius: 20px;
+      object-fit: contain;
+    }
+    .cta-card {
+      text-align: center;
+    }
+    .trust-stats {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin: 32px 0;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 16px;
+      flex-wrap: wrap;
+    }
+    .trust-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .trust-stat-rating {
+      font-size: 1.2rem;
+      color: #fbbf24;
+    }
+    .trust-stat-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .trust {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .trust-item {
+      padding: 16px 24px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 600;
+    }
+    .lead-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 520px;
+      margin: 32px auto 0;
+    }
+    .lead-form label {
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .lead-form input {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 14px 18px;
+      font-size: 1rem;
+      color: var(--fg);
+      outline: none;
+      transition: border 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lead-form input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 86, 48, 0.3);
+    }
+    .lead-form .primary-btn {
+      width: 100%;
+    }
+    .stock-info {
+      text-align: center;
+      margin-top: 16px;
+      padding: 12px;
+      background: rgba(255, 86, 48, 0.1);
+      border: 1px solid rgba(255, 86, 48, 0.3);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .purchase-popup {
+      position: fixed;
+      bottom: 32px;
+      left: 20px;
+      z-index: 1000;
+      max-width: 260px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+      font-size: 0.8rem;
+      color: #111827;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      opacity: 0;
+      transform: translateX(120%) translateZ(0);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+      will-change: transform, opacity;
+      contain: layout style paint;
+    }
+    .purchase-popup.show {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .purchase-popup img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      flex-shrink: 0;
+    }
+    .purchase-popup-text {
+      flex: 1;
+      line-height: 1.3;
+      animation: fadeIn 0.5s ease-in;
+      white-space: normal;
+    }
+    .purchase-main {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 2px;
+      white-space: pre-line;
+    }
+    .purchase-time {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .testimonial {
+      background: rgba(0, 0, 0, 0.02);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.05);
+      font-size: 1rem;
+    }
+    .testimonial p {
+      margin: 0 0 16px;
+      color: var(--fg);
+      font-size: 1.05rem;
+    }
+    .testimonial strong {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+    .testimonial {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .testimonial strong {
+      display: block;
+      margin-top: 16px;
+      color: var(--fg);
+      font-size: 0.95rem;
+    }
+    @media (max-width: 768px) {
+      .wrapper {
+        padding: 0;
+      }
+      header,
+      section {
+        padding: 40px 0;
+      }
+      .glass {
+        padding: 24px 0;
+        border-radius: 0;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        contain: layout style paint;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 3rem);
+      }
+      h2 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+      }
+      h3 {
+        font-size: clamp(1.3rem, 4vw, 1.6rem);
+      }
+      p {
+        font-size: 1rem;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      #stress-free .mockup {
+        margin-top: 12px !important;
+        margin-bottom: 20px !important;
+      }
+      #stress-free p {
+        padding: 15px;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      #features .feature-content p {
+        padding: 15px;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      #features .feature-content h3 {
+        padding: 15px 15px 0 15px;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .feature {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .feature:nth-child(even) {
+        direction: ltr;
+      }
+      .order-step {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 20px;
+      }
+      .order-step-image img {
+        width: 60%;
+        max-width: 250px;
+      }
+      .timer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .timer-box {
+        padding: 14px 8px;
+      }
+      .timer-value {
+        font-size: 1.6rem;
+      }
+      .timer-label {
+        font-size: 0.75rem;
+      }
+      .section-title {
+        font-size: 1.2rem;
+      }
+      #timer .section-title {
+        font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+        letter-spacing: 0.15em;
+        display: inline-block;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.06);
+      }
+      #timer h2 {
+        font-size: 1.2rem;
+      }
+      #timer p {
+        font-size: 1.1rem;
+      }
+      #timer .primary-btn {
+        margin-top: 20px;
+      }
+      .timer-image {
+        margin: 24px 0;
+      }
+      .price-info {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        margin: 20px 0;
+        padding: 14px 16px;
+      }
+      .price-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 0;
+        min-width: 0;
+        flex: 1;
+      }
+      .price-info .price-row:first-child,
+      .price-info .price-row:last-child {
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .price-label, .price-savings {
+        font-size: 0.78rem;
+      }
+      .price-old {
+        font-size: clamp(1.8rem, 6vw, 2.3rem);
+      }
+      .price-new {
+        font-size: clamp(1.8rem, 6vw, 2.3rem);
+      }
+      .specs-inline {
+        gap: 10px;
+        padding: 18px;
+      }
+      .spec-item-inline {
+        font-size: 0.9rem;
+      }
+      .primary-btn {
+        width: 100%;
+        padding: 16px 24px;
+        font-size: 0.95rem;
+      }
+      .hero-tag {
+        font-size: 0.8rem;
+        padding: 6px 14px;
+      }
+      .section-title {
+        font-size: 1rem;
+      }
+      #stress-free .mockup {
+        margin-top: 8px !important;
+        margin-bottom: 16px !important;
+      }
+      #stress-free p {
+        padding: 15px;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      #features .feature-content p {
+        padding: 15px;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      #features .feature-content h3 {
+        padding: 15px 15px 0 15px;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .trust {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .trust-item {
+        width: 100%;
+        text-align: center;
+        padding: 12px 20px;
+      }
+      .trust-stats {
+        gap: 24px;
+        padding: 20px;
+        margin: 24px 0;
+      }
+      .trust-stat-rating {
+        font-size: 1.1rem;
+      }
+      .trust-stat-text {
+        font-size: 0.9rem;
+      }
+      .testimonials {
+        gap: 16px;
+      }
+      .purchase-popup {
+        bottom: 24px;
+        left: 12px;
+        max-width: 220px;
+        padding: 8px;
+        font-size: 0.75rem;
+      }
+      .purchase-popup img {
+        width: 36px;
+        height: 36px;
+      }
+    }
+    @media (max-width: 480px) {
+      .wrapper {
+        padding: 0;
+      }
+      header,
+      section {
+        padding: 32px 0;
+      }
+      .glass {
+        padding: 20px 0;
+        border-radius: 0;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        contain: layout style paint;
+      }
+      h1 {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+      }
+      h2 {
+        font-size: clamp(1.6rem, 6vw, 2.2rem);
+      }
+      .timer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .timer-box {
+        padding: 12px 6px;
+      }
+      .timer-value {
+        font-size: 1.3rem;
+      }
+      .timer-label {
+        font-size: 0.7rem;
+      }
+      #timer .section-title {
+        font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+        letter-spacing: 0.12em;
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.06);
+      }
+      #timer h2 {
+        font-size: 1rem;
+      }
+      #timer p {
+        font-size: 1rem;
+      }
+      .timer-image {
+        margin: 20px 0;
+      }
+      .timer-image img {
+        border-radius: 16px;
+      }
+      .price-info {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 10px;
+        margin: 16px 0;
+        padding: 12px 14px;
+      }
+      .price-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        padding: 0;
+        min-width: 0;
+        flex: 1;
+      }
+      .price-info .price-row:first-child,
+      .price-info .price-row:last-child {
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .price-label, .price-savings {
+        font-size: 0.74rem;
+      }
+      .price-old {
+        font-size: clamp(1.6rem, 7vw, 2rem);
+      }
+      .price-new {
+        font-size: clamp(1.6rem, 7vw, 2rem);
+      }
+      .specs-inline {
+        gap: 8px;
+        padding: 16px;
+        margin: 20px 0;
+      }
+      .spec-item-inline {
+        font-size: 0.85rem;
+      }
+      #timer .primary-btn {
+        margin-top: 16px;
+        max-width: 100%;
+      }
+      .primary-btn {
+        padding: 14px 20px;
+        font-size: 0.9rem;
+      }
+      .feature-grid {
+        gap: 32px;
+      }
+      .order-step {
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .order-step-number {
+        font-size: 1.3rem;
+      }
+      .order-step-content p {
+        font-size: 0.95rem;
+      }
+      .order-step-image img {
+        width: 55%;
+        max-width: 220px;
+      }
+      .svg-frame {
+        padding: 16px;
+      }
+      .trust-stats {
+        gap: 12px;
+        padding: 16px;
+        margin: 16px 0;
+      }
+      .trust-stat-rating {
+        font-size: 0.95rem;
+      }
+      .trust-stat-text {
+        font-size: 0.8rem;
+      }
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+      .purchase-popup {
+        bottom: 20px;
+        left: 10px;
+        max-width: 200px;
+        padding: 6px;
+        font-size: 0.7rem;
+      }
+      .purchase-popup img {
+        width: 32px;
+        height: 32px;
+      }
+    }
+  </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '855718596869461');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=855718596869461&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+  <main class="wrapper">
+    <section class="glass" id="timer">
+      <div class="timer-image" style="margin-top: 0; margin-bottom: 24px;">
+        <img src="head.jpg" alt="БЕТОНОЗМІШУВАЧ TBC" />
+      </div>
+      <h2>Ця пропозиція закінчиться через:</h2>
+      <div class="timer-single" aria-live="polite">
+        <div class="timer-line">
+          <div class="timer-unit">
+            <span class="timer-part" id="hours">00</span>
+            <span class="timer-label">годин</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-unit">
+            <span class="timer-part" id="minutes">00</span>
+            <span class="timer-label">хвилин</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-unit">
+            <span class="timer-part" id="seconds">00</span>
+            <span class="timer-label">секунд</span>
+          </div>
+        </div>
+      </div>
+      <div class="timer-image">
+        <img src="бетонка головне крео.jpg" alt="Бетонозмішувач TBC 140 літрів" loading="lazy" />
+      </div>
+      <div class="price-info">
+        <div class="price-row">
+          <div class="price-label">Стара ціна</div>
+          <div class="price-old">9950 грн</div>
+        </div>
+        <div class="price-row">
+          <div class="price-savings">Акційна ціна</div>
+          <div class="price-new">6650 грн</div>
+        </div>
+      </div>
+      <h2 style="text-align: center; margin: 32px 0 16px 0; font-size: clamp(1.8rem, 4vw, 2.5rem);">Характеристики Бетонозмішувача</h2>
+      <div class="specs-inline">
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Об'єм бака: 140 л</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Об'єм готової суміші: 110 л</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Частота обертів барабана: 29 об/хв</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Гарантійний термін: 1 рік</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Живлення: Мережа 220 В</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Споживана потужність: 650 Вт</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Вага: 46,2 кг</div>
+      </div>
+      <form class="lead-form" id="timer-form">
+        <label for="name-timer">Введіть ваше ім'я</label>
+        <input id="name-timer" name="name-timer" type="text" placeholder="Ваше ім'я" required />
+
+        <label for="phone-timer">Введіть ваш телефон</label>
+        <input id="phone-timer" name="phone-timer" type="tel" placeholder="+38 (0__) ___ __ __" required />
+
+        <button class="primary-btn" type="submit">Замовити зі знижкою</button>
+      </form>
+      <div class="stock-info">На складі залишилось 12 одиниць</div>
+    </section>
+
+    <section class="glass" id="stress-free">
+      <div class="section-title">Забудьте про напругу та стрес!</div>
+      <p>Бетонозмішувачі допоможуть вам швидко та ефективно змішувати бетон та інші матеріали для будівельних і господарських потреб. Легкість у використанні та надійність кожної моделі зроблять вашу роботу приємною та без стресу. Також вона має зручну педаль для вивантаження бетону.</p>
+      <div class="mockup" aria-label="Бетонозмішувач TBC 140" style="margin-top: 16px; margin-bottom: 24px;">
+        <img src="mixer2.png.jpg" alt="Бетонозмішувач TBC 140" loading="lazy" />
+      </div>
+      <div class="specs-inline" style="margin-top: 24px;">
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Об'єм бака: 140 л</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Об'єм готової суміші: 110 л</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Частота обертів барабана: 29 об/хв</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Гарантійний термін: 1 рік</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Живлення: Мережа 220 В</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Споживана потужність: 650 Вт</div>
+        <div class="spec-item-inline"><span class="spec-check">✔</span>Вага: 46,2 кг</div>
+      </div>
+    </section>
+
+      <section class="glass" id="features">
+      <div class="section-title">ПЕРЕВАГИ БЕТОНОЗМІШУВАЧА</div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="svg-frame">
+            <img src="engine.jpg.webp" alt="Потужний двигун TBC 140" loading="lazy" />
+          </div>
+          <div class="feature-content">
+            <h3>Промисловий двигун 650 W</h3>
+            <p>Тягне важкі суміші без перегріву, витримує 12-годинні зміни і тримає RPM стабільним, щоб цемент не розшаровувався.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="svg-frame">
+            <img src="imgi_8_9b.webp" alt="Мобільний бетонозмішувач TBC 140" loading="lazy" />
+          </div>
+          <div class="feature-content">
+            <h3>Маневреність 140 л у будь-якій точці</h3>
+            <p>Посилена рама й колеса дозволяють доставити суміш прямо до опалубки. Менше носіння відрами — більше відлитих квадратів за зміну.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="svg-frame">
+            <img src="tsementnyjastvor.jpg.png" alt="Ідеально змішаний бетон без мікротріщин" loading="lazy" />
+          </div>
+          <div class="feature-content">
+            <h3>Чиста суміш без мікротріщин</h3>
+            <p>Запатентовані лопаті створюють ламінарний потік, який насичує розчин повітрям і утримує однакову консистенцію від першого до останнього замісу.</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 32px;">
+        <button class="primary-btn" type="button" onclick="document.getElementById('order').scrollIntoView({behavior: 'smooth', block: 'start'});">ЗАМОВИТИ ЗІ ЗНИЖКОЮ</button>
+      </div>
+    </section>
+
+    <section class="glass" id="testimonials">
+      <div class="section-title">Відгуки наших клієнтів</div>
+      <div class="trust-stats">
+        <div class="trust-stat">
+          <div class="trust-stat-rating">⭐️⭐️⭐️⭐️⭐️</div>
+          <div class="trust-stat-text">4.8 середній рейтинг</div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-stat-text">12 400 активних користувачів</div>
+        </div>
+        <div class="trust-stat">
+          <div class="trust-stat-text">890+ відгуків</div>
+        </div>
+      </div>
+      <div class="testimonials">
+        <article class="testimonial">
+          <p>"Взяв бетонозмішувач 140 літрів — те, що треба! Мішает як дурний, тягне без проблем. Міцний, не гріється, для стройки саме в село — ідеальний варіант."</p>
+          <strong>— Олександр Ковальчук</strong>
+        </article>
+        <article class="testimonial">
+          <p>"140 літрів — тепер без нього на стройці як без рук. Великий барабан, замішує багато за раз, і працювати з ним можна хоч цілий день — не підводить."</p>
+          <strong>— Ігор Сидоренко</strong>
+        </article>
+        <article class="testimonial">
+          <p>"Взяв собі 140 л, і скажу чесно — я думав буде кітайський хлам, а оказалося шо дуже нормальна штука. Робе бистріше чим я з братом руками, не грієця, і цемент виходить нормальний, не вода. Я довольний."</p>
+          <strong>— Дмитро Таран</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="glass" id="order-timer-section">
+      <div class="section-title">До кінця акції залишилось</div>
+      <div class="timer-single order-timer" aria-live="polite">
+        <div class="timer-line">
+          <div class="timer-unit">
+            <span class="timer-part" id="hours-2">00</span>
+            <span class="timer-label">годин</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-unit">
+            <span class="timer-part" id="minutes-2">00</span>
+            <span class="timer-label">хвилин</span>
+          </div>
+          <span class="timer-separator">:</span>
+          <div class="timer-unit">
+            <span class="timer-part" id="seconds-2">00</span>
+            <span class="timer-label">секунд</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass">
+      <div class="timer-image" style="margin-top: 0;">
+        <img src="доставка.jpg" alt="Як замовити бетонозмішувач TBC 140" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="glass" id="order">
+      <div class="timer-image" style="margin-top: 0;">
+        <img src="бетонка головне крео.jpg" alt="Бетонозмішувач TBC 140 літрів" loading="lazy" />
+      </div>
+      <div class="section-title">Оформлення заявки</div>
+      <h2>Залиште свої контакти — ми перетелефонуємо протягом 10 хвилин</h2>
+      <form class="lead-form">
+        <label for="name">Введіть ваше ім'я</label>
+        <input id="name" name="name" type="text" placeholder="Ваше ім'я" required />
+
+        <label for="phone">Введіть ваш телефон</label>
+        <input id="phone" name="phone" type="tel" placeholder="+38 (0__) ___ __ __" required />
+
+        <button class="primary-btn" type="submit">Замовити зі знижкою</button>
+      </form>
+      <div class="stock-info">На складі залишилось 12 одиниць</div>
+    </section>
+
+    <footer style="text-align: center; padding: 32px 24px; margin-top: 48px;">
+      <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+        <a href="warranty.html" target="_blank" style="color: var(--muted); text-decoration: underline; font-size: 0.9rem;">
+          Умови гарантії та повернення
+        </a>
+        <a href="privacy.html" target="_blank" style="color: var(--muted); text-decoration: underline; font-size: 0.9rem;">
+          Політика конфіденційності
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <div class="purchase-popup" id="purchase-popup">
+    <img src="imgi_5_5b.webp" alt="Бетонозмішувач" loading="lazy" />
+    <div class="purchase-popup-text">
+      <div class="purchase-main" id="purchase-main">Мазур Роман – Харків
+щойно придбав(-ла) бетонозмішувач TBC</div>
+      <div class="purchase-time" id="purchase-time">28 хвилин тому</div>
+    </div>
+  </div>
+
+  <script>
+    const KYIV_TIME_ZONE = 'Europe/Kyiv';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const kyivFormatter = new Intl.DateTimeFormat('uk-UA', {
+      timeZone: KYIV_TIME_ZONE,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
+
+    const refs = {
+      hours: document.getElementById('hours'),
+      minutes: document.getElementById('minutes'),
+      seconds: document.getElementById('seconds'),
+      hours2: document.getElementById('hours-2'),
+      minutes2: document.getElementById('minutes-2'),
+      seconds2: document.getElementById('seconds-2'),
+    };
+
+    const pad = (value) => String(value).padStart(2, '0');
+
+    const getParts = (date = new Date()) => {
+      const parts = kyivFormatter.formatToParts(date);
+      return parts.reduce((acc, part) => {
+        if (part.type !== 'literal') {
+          acc[part.type] = Number(part.value);
+        }
+        return acc;
+      }, {});
+    };
+
+    const getKyivTimestamp = () => {
+      const { year, month, day, hour, minute, second } = getParts();
+      return Date.UTC(year, month - 1, day, hour, minute, second);
+    };
+
+    // Наступна опівніч (00:00) за Києвом
+    const computeNextMidnight = () => {
+      const { year, month, day, hour, minute, second } = getParts();
+      const nowTs = Date.UTC(year, month - 1, day, hour, minute, second);
+      const midnightTs = Date.UTC(year, month - 1, day, 0, 0, 0);
+      // якщо вже пройшли 00:00 сьогодні — рахуємо до 00:00 наступного дня
+      return nowTs >= midnightTs ? midnightTs + DAY_MS : midnightTs;
+    };
+
+    let targetTimestamp = computeNextMidnight();
+
+    function updateTimer() {
+      const nowTs = getKyivTimestamp();
+      if (nowTs >= targetTimestamp) {
+        targetTimestamp = computeNextMidnight();
+      }
+
+      let diff = targetTimestamp - nowTs;
+      if (diff < 0) diff = 0;
+
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      if (refs.hours && refs.minutes && refs.seconds) {
+        refs.hours.textContent = pad(hours);
+        refs.minutes.textContent = pad(minutes);
+        refs.seconds.textContent = pad(seconds);
+      }
+      if (refs.hours2 && refs.minutes2 && refs.seconds2) {
+        refs.hours2.textContent = pad(hours);
+        refs.minutes2.textContent = pad(minutes);
+        refs.seconds2.textContent = pad(seconds);
+      }
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // Purchase popup notifications rotation (від найраннішого до найпізнішого)
+    const purchases = [
+      {
+        main: 'Мазур Роман – Харків\nщойно придбав(-ла) бетонозмішувач TBC',
+        time: '28 хвилин тому',
+      },
+      {
+        main: 'Шевченко Вікторія – Полтава\nщойно придбав(-ла) бетонозмішувач TBC',
+        time: '22 хвилини тому',
+      },
+      {
+        main: 'Сидоренко Павло – Дніпро\nщойно придбав(-ла) бетонозмішувач TBC',
+        time: '18 хвилин тому',
+      },
+      {
+        main: 'Гончар Олексій – Львів\nщойно придбав(-ла) бетонозмішувач TBC',
+        time: '14 хвилин тому',
+      },
+      {
+        main: 'Бондар Марина – Черкаси\nщойно придбав(-ла) бетонозмішувач TBC',
+        time: '9 хвилин тому',
+      },
+      {
+        main: 'Коваленко Андрій – Київ\nщойно придбав(-ла) бетонозмішувач TBC',
+        time: '5 хвилин тому',
+      },
+    ];
+
+    const purchasePopupElement = document.getElementById('purchase-popup');
+    const purchaseMainElement = document.getElementById('purchase-main');
+    const purchaseTimeElement = document.getElementById('purchase-time');
+    let currentPurchaseIndex = 0;
+    let isPopupVisible = false;
+
+    function showPopup() {
+      if (!purchasePopupElement) return;
+      purchasePopupElement.classList.add('show');
+      isPopupVisible = true;
+    }
+
+    function hidePopup() {
+      if (!purchasePopupElement) return;
+      purchasePopupElement.classList.remove('show');
+      isPopupVisible = false;
+    }
+
+    function updatePurchasePopup() {
+      if (!purchaseMainElement || !purchaseTimeElement) return;
+      
+      // Перехід до наступного повідомлення (від найпізнішого до найраннішого)
+      currentPurchaseIndex = (currentPurchaseIndex + 1) % purchases.length;
+      purchaseMainElement.style.opacity = '0';
+      purchaseMainElement.style.transform = 'translateY(-5px)';
+      purchaseTimeElement.style.opacity = '0';
+      purchaseTimeElement.style.transform = 'translateY(-5px)';
+      
+      setTimeout(() => {
+        const item = purchases[currentPurchaseIndex];
+        purchaseMainElement.textContent = item.main;
+        purchaseTimeElement.textContent = item.time;
+        purchaseMainElement.style.opacity = '1';
+        purchaseMainElement.style.transform = 'translateY(0)';
+        purchaseTimeElement.style.opacity = '1';
+        purchaseTimeElement.style.transform = 'translateY(0)';
+      }, 300);
+    }
+
+    // Initial state: hidden
+    hidePopup();
+    currentPurchaseIndex = -1; // Починаємо з -1, щоб перший показ був індекс 0
+
+    // Show popup after 10 seconds
+    setTimeout(() => {
+      // Оновлюємо до наступного повідомлення перед показом
+      currentPurchaseIndex = (currentPurchaseIndex + 1) % purchases.length;
+      if (purchaseMainElement && purchaseTimeElement) {
+        const item = purchases[currentPurchaseIndex];
+        purchaseMainElement.textContent = item.main;
+        purchaseTimeElement.textContent = item.time;
+      }
+      showPopup();
+      
+      // Hide after 5 seconds
+      setTimeout(() => {
+        hidePopup();
+        
+        // Then show/hide cycle every 15 seconds (5s hidden + 10s visible)
+        setInterval(() => {
+          // Оновлюємо до наступного повідомлення перед кожним показом
+          currentPurchaseIndex = (currentPurchaseIndex + 1) % purchases.length;
+          if (purchaseMainElement && purchaseTimeElement) {
+            const item = purchases[currentPurchaseIndex];
+            purchaseMainElement.textContent = item.main;
+            purchaseTimeElement.textContent = item.time;
+          }
+          showPopup();
+          setTimeout(() => {
+            hidePopup();
+          }, 10000); // Show for 10 seconds
+        }, 15000); // Cycle every 15 seconds (5s hidden + 10s visible)
+      }, 5000); // Hide after 5 seconds
+    }, 10000); // Show after 10 seconds
+
+    // Button highlight effect
+    const buttons = document.querySelectorAll('.primary-btn');
+    let currentButtonIndex = 0;
+
+    function highlightNextButton() {
+      if (buttons.length === 0) return;
+      
+      // Remove highlight from all buttons
+      buttons.forEach(btn => btn.classList.remove('highlight'));
+      
+      // Add highlight to current button
+      buttons[currentButtonIndex].classList.add('highlight');
+      
+      // Move to next button
+      currentButtonIndex = (currentButtonIndex + 1) % buttons.length;
+    }
+
+    // Start highlighting buttons every 1 second
+    if (buttons.length > 0) {
+      highlightNextButton(); // Highlight first button immediately
+      setInterval(highlightNextButton, 1000);
+    }
+
+    // Telegram form submission через безпечний backend endpoint
+    function sendToTelegram(formData) {
+      // Використовуємо Cloudflare Pages Function endpoint /api/telegram
+      const apiEndpoint = '/api/telegram';
+      
+      fetch(apiEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          if (typeof fbq !== 'undefined') {
+            fbq('track', 'Lead');
+          }
+          const query = new URLSearchParams({
+            name: formData.name,
+            phone: formData.phone,
+          }).toString();
+          window.location.href = 'thank-you.html?' + query;
+        } else {
+          console.error('Помилка відправки:', data);
+          alert('Помилка відправки заявки. Спробуйте ще раз.');
+        }
+      })
+      .catch(error => {
+        console.error('Помилка:', error);
+        alert('Помилка відправки заявки. Спробуйте ще раз.');
+      });
+    }
+
+    // Обробка форми в таймері
+    const timerForm = document.getElementById('timer-form');
+    if (timerForm) {
+      timerForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = {
+          name: document.getElementById('name-timer').value,
+          phone: document.getElementById('phone-timer').value
+        };
+        sendToTelegram(formData);
+        timerForm.reset();
+      });
+    }
+
+    // Обробка основної форми
+    const orderForm = document.querySelector('#order form');
+    if (orderForm) {
+      orderForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = {
+          name: document.getElementById('name').value,
+          phone: document.getElementById('phone').value
+        };
+        sendToTelegram(formData);
+        orderForm.reset();
+      });
+    }
+
+    // Маска для телефонів: автоматичний префікс +38 і максимум 10 цифр після нього
+    function setupPhoneInput(inputId) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+
+      input.addEventListener('focus', () => {
+        if (!input.value) {
+          input.value = '+38';
+        }
+      });
+
+      input.addEventListener('input', () => {
+        let value = input.value;
+
+        // Витягуємо тільки цифри
+        let digits = value.replace(/\D/g, '');
+
+        // Якщо вже є префікс 38 на початку — обрізаємо зайве
+        if (digits.startsWith('38')) {
+          digits = digits.slice(2); // усе після 38
+        } else if (digits.startsWith('8')) {
+          // Якщо користувач почав з 8, вважаємо, що це 038...
+          digits = digits.slice(1);
+        }
+
+        // Залишаємо максимум 10 цифр після +38
+        digits = digits.slice(0, 10);
+
+        input.value = '+38' + digits;
+      });
+    }
+
+    setupPhoneInput('phone-timer');
+    setupPhoneInput('phone');
+  </script>
+</body>
+</html>
+

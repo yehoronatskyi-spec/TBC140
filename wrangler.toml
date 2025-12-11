@@ -1,0 +1,12 @@
+# Cloudflare Pages конфігурація
+# Цей файл використовується для локальної розробки з Wrangler CLI
+# Для продакшн деплою змінні середовища налаштовуються в Cloudflare Dashboard
+
+name = "tbc-concrete-mixer"
+compatibility_date = "2024-01-01"
+
+# Змінні середовища налаштовуються в Cloudflare Dashboard:
+# Settings > Environment Variables
+# TELEGRAM_BOT_TOKEN - токен вашого Telegram бота
+# TELEGRAM_CHAT_ID - ID чату/групи для отримання повідомлень
+
